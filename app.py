@@ -6,29 +6,19 @@ from scripts.get_zone import (
     find_zone_by_point
 )
 
-st.set_page_config(page_title="ZonAI – Address Lookup", layout="centered")
+st.title("HRM Address-to-Zoning Lookup")
 
-st.title("ZonAI – Zoning Lookup from Address")
+address_input = st.text_input("Enter civic address (e.g., '123 Main Street')")
 
-# Load data
-zoning_gdf = load_zoning_data()
-address_gdf = load_address_points()
+if address_input:
+    zoning_gdf = load_zoning_data()
+    address_gdf = load_address_points()
+    point = get_point_from_address(address_input, address_gdf)
 
-# User inputs address
-address_input = st.text_input("Enter Civic Address (e.g., 123 Main St)")
-
-if st.button("Find Zoning"):
-    point_geom = get_point_from_address(address_input, address_gdf)
-    
-    if point_geom:
-        result = find_zone_by_point(point_geom, zoning_gdf)
-        if "error" in result:
-            st.error(result["error"])
-        else:
-            st.success("Zoning Details:")
-            for k, v in result.items():
-                st.write(f"**{k}:** {v}")
+    if point:
+        zone_info = find_zone_by_point(point, zoning_gdf)
+        st.write("### Zoning Information")
+        st.json(zone_info)
     else:
-        st.warning("Address not found. Please check your spelling or try another.")
-print(address_gdf.columns)
+        st.error("Address not found.")
 

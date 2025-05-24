@@ -4,13 +4,13 @@ from shapely.geometry import Point
 # Load zoning polygon data and ensure it's in EPSG:4326 (WGS 84)
 def load_zoning_data(filepath="data/ZoningHalifax.geojson"):
     gdf = gpd.read_file(filepath)
-    return gdf.to_crs(epsg=8083)
+    return gdf.to_crs(epsg=4326)
 
 # Load HRM civic address points and ensure they're in EPSG:4326
 def load_address_points(filepath="data/HRM_CivicAddresses.geojson"):
     gdf = gpd.read_file(filepath)
     gdf["normalized"] = gdf["CIVIC_ADDR"].str.strip().str.lower()
-    return gdf.to_crs(epsg=8083)
+    return gdf.to_crs(epsg=4326)
 
 # Get Point from Address
 def get_point_from_address(address_str, address_gdf):
@@ -27,6 +27,6 @@ def find_zone_by_point(point_geom, zoning_gdf):
     if not matched.empty:
         zone = matched.iloc[0]
         return {
-            "Zone Code": zone.get("Zone", "Unknown")
+            "Zone Code": zone.get("ZONE", "Unknown")
         }
     return {"error": "No zone found at this location"}

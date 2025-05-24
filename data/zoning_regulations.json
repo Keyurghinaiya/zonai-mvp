@@ -1,0 +1,71 @@
+{
+  "HR-1": {
+    "zone_code": "HR-1",
+    "permitted_uses": {},
+    "height_limit": null,
+    "setbacks": {
+      "front": null,
+      "side": null,
+      "rear": null
+    },
+    "lot_coverage": null,
+    "floor_area_ratio": null,
+    "parking_requirements": {},
+    "max_building_dimensions": {
+      "length": null,
+      "width": null,
+      "footprint": null
+    },
+    "amenity_space": {
+      "required_area": null,
+      "type": null
+    },
+    "bonus_zoning": null
+  },
+  "CEN-2": {
+    "zone_code": "CEN-2",
+    "permitted_uses": {},
+    "height_limit": null,
+    "setbacks": {
+      "front": null,
+      "side": null,
+      "rear": null
+    },
+    "lot_coverage": null,
+    "floor_area_ratio": null,
+    "parking_requirements": {},
+    "max_building_dimensions": {
+      "length": null,
+      "width": null,
+      "footprint": null
+    },
+    "amenity_space": {
+      "required_area": null,
+      "type": null
+    },
+    "bonus_zoning": null
+  },
+  "COR": {
+    "zone_code": "COR",
+    "permitted_uses": {},
+    "height_limit": null,
+    "setbacks": {
+      "front": null,
+      "side": null,
+      "rear": null
+    },
+    "lot_coverage": null,
+    "floor_area_ratio": null,
+    "parking_requirements": {},
+    "max_building_dimensions": {
+      "length": null,
+      "width": null,
+      "footprint": null
+    },
+    "amenity_space": {
+      "required_area": null,
+      "type": null
+    },
+    "bonus_zoning": null
+  }
+}
